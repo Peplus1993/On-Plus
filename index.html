@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F97316">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>On Plus — Viața ta. Alegerile tale. Evoluția ta.</title>
+  <style>
+    :root {
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --line: #F5E6D3;
+      --primary: #F97316;
+      --primary-hover: #EA580C;
+      --primary-soft: #FFF7ED;
+      --sun: #F59E0B;
+      --sun-soft: #FEF3C7;
+      --life: #10B981;
+      --life-soft: #ECFDF5;
+      --heart: #F43F5E;
+      --heart-soft: #FFF1F2;
+      --shadow: 0 10px 30px rgba(249, 115, 22, 0.08);
+      --radius: 18px;
+    }
+
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 251, 245, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F97316, #F59E0B);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      flex-shrink: 0;
+    }
+
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+
+    .pill-status {
+      background: var(--life-soft);
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+
+    select.lang-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 125px;
+    }
+
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+
+    main {
+      width: 100%;
+      max-width: 640px;
+      margin: 20px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+
+    .step-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+
+    .step-seg {
+      height: 5px;
+      flex: 1;
+      border-radius: 99px;
+      background: var(--line);
+      transition: background 0.3s;
+    }
+
+
+    .step-seg.active {
+      background: linear-gradient(90deg, #F97316, #F59E0B);
+    }
+
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+
+    h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+
+    p.sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+
+    input[type="text"], textarea, select.form-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #FFFDF9;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+
+    input[type="text"]:focus, textarea:focus, select.form-select:focus {
+      border-color: var(--primary);
+    }
+
+
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+
+    .btn:active { transform: scale(0.98); }
+
+
+    .btn-primary {
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      color: #fff;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.28);
+    }
+
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid #FED7AA;
+      white-space: nowrap;
+      padding: 12px 14px;
+    }
+
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+
+    .chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+
+    .chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+
+    .mode-box {
+      background: var(--sun-soft);
+      border: 1.5px solid #FDE68A;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+
+    .mode-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: #92400E;
+      margin-bottom: 4px;
+    }
+
+
+    .mode-desc {
+      font-size: 13.5px;
+      color: #78350F;
+      line-height: 1.4;
+    }
+
+
+    .chat-box {
+      background: #FFFDF9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+
+    .msg {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      max-width: 88%;
+    }
+
+
+    .msg.companion {
+      background: var(--primary-soft);
+      border: 1px solid #FED7AA;
+      color: var(--ink);
+      align-self: flex-start;
+    }
+
+
+    .msg.user {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #fff;
+      align-self: flex-end;
+    }
+
+
+    .happy-card {
+      background: linear-gradient(135deg, #FFF1F2, #FFF7ED);
+      border: 1.5px solid #FECDD3;
+    }
+
+
+    .journal-entry {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #FFFDF9;
+      border: 1px solid var(--line);
+      margin-top: 10px;
+    }
+
+
+    .journal-date {
+      font-size: 11.5px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+      z-index: 60;
+    }
+
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+
+    .nav-icon { font-size: 19px; }
+
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+
+  <header>
+    <a href="#" class="brand" onclick="goTab('today'); return false;">
+      <div class="logo-badge">+</div>
+      <span class="brand-name">On Plus</span>
+    </a>
+    <div class="header-actions">
+      <span class="pill-status" id="hdr-mode">📱 Mod Local</span>
+      <select class="lang-select" id="lang-switcher" onchange="setLanguage(this.value)"></select>
+      <div class="avatar-circle" id="hdr-avatar">O</div>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ONBOARDING STEP 1 -->
+    <section id="view-step1" class="card">
+      <div class="step-bar">
+        <div class="step-seg active"></div>
+        <div class="step-seg"></div>
+      </div>
+      <div class="eyebrow" data-i18n="s1_eyebrow">PASUL 1 DIN 2 · IDENTITATEA TA</div>
+      <h1 data-i18n="s1_title">Viața ta. Alegerile tale. Evoluția ta.</h1>
+      <p class="sub" data-i18n="s1_sub">Aici nu trebuie să te compari cu nimeni. Hai să configurăm spațiul tău personal plin de energie.</p>
+
+
+      <div class="field">
+        <label data-i18n="s1_lang_label">Limba ta preferată (105 limbi disponibile)</label>
+        <select class="form-select" id="s1-lang" onchange="setLanguage(this.value)"></select>
+      </div>
+
+
+      <div class="field">
+        <label data-i18n="s1_nick_label">Cum vrei să-ți spunem? (pseudonim)</label>
+        <div class="input-row">
+          <input type="text" id="input-nick" data-i18n-ph="s1_nick_ph" placeholder="Ex. Alex, Călătorul, Leo88...">
+          <button type="button" class="btn btn-soft" onclick="suggestNick()" data-i18n="s1_suggest">🎲 Sugerează</button>
+        </div>
+        <div class="hint" data-i18n="s1_nick_hint">Poți alege orice nume, poreclă sau alias dorești — nu trebuie să fie numele tău real.</div>
+      </div>
+
+
+      <div class="field">
+        <label data-i18n="s1_friend_label">Cum vrei să îl cheme pe prietenul tău din aplicație?</label>
+        <div class="input-row">
+          <input type="text" id="input-friend" value="Matei">
+          <button type="button" class="btn btn-soft" onclick="suggestFriend()" data-i18n="s1_alt_name">🎲 Alt nume</button>
+        </div>
+        <div class="hint" data-i18n="s1_friend_hint">El îți va fi alături zilnic, fie cu încurajări, fie cu adevărul verde-n față.</div>
+      </div>
+
+
+      <div class="field">
+        <label data-i18n="s1_zodiac_label">Zodia ta</label>
+        <select class="form-select" id="input-zodiac"></select>
+      </div>
+
+
+      <button type="button" class="btn btn-primary" onclick="goStep2()" data-i18n="s1_next">Continuă la Pasul 2 (Preferințe & Obiective) →</button>
+    </section>
+
+
+    <!-- ONBOARDING STEP 2 -->
+    <section id="view-step2" class="card hidden">
+      <div class="step-bar">
+        <div class="step-seg active"></div>
+        <div class="step-seg active"></div>
+      </div>
+      <div class="eyebrow" data-i18n="s2_eyebrow">PASUL 2 DIN 2 · ENERGIA TA</div>
+      <h1 data-i18n="s2_title">Ce vrei să crești în viața ta?</h1>
+      <p class="sub" data-i18n="s2_sub">Alege una sau mai multe direcții. On Plus se adaptează ritmului tău.</p>
+
+
+      <div class="field">
+        <label data-i18n="s2_goals_label">Obiectivele tale principale</label>
+        <div class="chips" id="goals-chips"></div>
+      </div>
+
+
+      <div class="field">
+        <label data-i18n="s2_style_label">Cum preferi să vorbească prietenul tău cu tine?</label>
+        <select class="form-select" id="input-tone">
+          <option value="direct" data-i18n="tone_direct">🎯 Adevărul verde-n față (sincer & concret)</option>
+          <option value="warm" data-i18n="tone_warm">☀️ Cald & încurajator (calm & blând)</option>
+        </select>
+      </div>
+
+
+      <button type="button" class="btn btn-primary" onclick="finishOnboarding()" data-i18n="s2_finish">Intră în On Plus ✨</button>
+    </section>
+
+
+    <!-- TAB: TODAY -->
+    <section id="tab-today" class="hidden">
+      <div class="card">
+        <div class="mode-box">
+          <div class="mode-title" id="today-mode-title">🎯 B. Adevărul verde-n față</div>
+          <div class="mode-desc" id="today-mode-desc">Matei îți spune sincer ce observă și îți dă un pas concret de acțiune.</div>
+        </div>
+
+
+        <div class="chat-box" id="chat-box"></div>
+
+
+        <div class="input-row">
+          <input type="text" id="chat-input" data-i18n-ph="chat_ph" placeholder="Scrie un mesaj..." onkeydown="if(event.key==='Enter') sendMessage()">
+          <button type="button" class="btn btn-primary" style="width:auto;" onclick="sendMessage()" data-i18n="chat_send">Trimite</button>
+        </div>
+      </div>
+
+
+      <div class="card happy-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+          <h2 style="margin:0;">💖 My Happy Place</h2>
+          <button type="button" class="btn btn-soft" onclick="goTab('happy')" data-i18n="open_btn">Deschide →</button>
+        </div>
+        <p class="sub" style="margin-bottom:10px;" data-i18n="happy_sub">Ancorele tale rapide de stare bună și energie.</p>
+        <div style="font-size:14.5px; font-weight:600; color:var(--ink);" id="happy-tip">
+          ✨ Alege melodia ta preferată, ieși 10 minute la aer sau fă un lucru mic doar pentru tine.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- TAB: CIRCLE -->
+    <section id="tab-circle" class="card hidden">
+      <div class="eyebrow">ON PLUS CIRCLE</div>
+      <h2 data-i18n="circle_title">Cercul On Plus</h2>
+      <p class="sub" data-i18n="circle_sub">Un spațiu sigur, fără comparații toxice, unde fiecare pas mic contează.</p>
+      <div class="mode-box" style="background:var(--life-soft); border-color:#A7F3D0;">
+        <div class="mode-title" style="color:#065F46;" data-i18n="circle_card_t">🌱 Comunitate în ritmul tău</div>
+        <div class="mode-desc" style="color:#047857;" data-i18n="circle_card_d">Aici nu există like-uri sau competiție. Doar inspirație reală și susținere zilnică.</div>
+      </div>
+    </section>
+
+
+    <!-- TAB: HAPPY -->
+    <section id="tab-happy" class="card hidden happy-card">
+      <div class="eyebrow" style="color:var(--heart);">MY HAPPY PLACE</div>
+      <h2 data-i18n="happy_page_t">Refugiul tău de energie pozitivă</h2>
+      <p class="sub" data-i18n="happy_page_s">Apasă pe butonul de mai jos ori de câte ori ai nevoie de un impuls bun.</p>
+      <div class="card" style="margin-bottom:14px;">
+        <p id="happy-quote" style="font-size:16px; font-weight:700; line-height:1.5;">☀️ Astăzi nu trebuie să rezolvi totul. E suficient să faci un singur pas bun pentru tine.</p>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="newHappyIdea()" data-i18n="happy_btn">✨ O nouă doză de energie</button>
+    </section>
+
+
+    <!-- TAB: JOURNAL -->
+    <section id="tab-journal" class="card hidden">
+      <div class="eyebrow" data-i18n="j_eyebrow">JURNAL PERSONAL</div>
+      <h2 data-i18n="j_title">Gândurile tale de azi</h2>
+      <p class="sub" data-i18n="j_sub">Tot ce scrii rămâne salvat privat pe dispozitivul tău.</p>
+      <div class="field">
+        <textarea id="journal-input" rows="3" data-i18n-ph="j_ph" placeholder="Ce a mers bine azi sau ce vrei să eliberezi?"></textarea>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="saveJournal()" data-i18n="j_save">Salvează în jurnal</button>
+      <div id="journal-list" style="margin-top:16px;"></div>
+    </section>
+
+
+    <!-- TAB: PROFILE -->
+    <section id="tab-profile" class="card hidden">
+      <div class="eyebrow" data-i18n="p_eyebrow">PROFILUL TĂU</div>
+      <h2 id="profile-name">On Plus User</h2>
+      <p class="sub" id="profile-meta"></p>
+      <button type="button" class="btn btn-soft" style="width:100%;" onclick="resetSetup()" data-i18n="p_edit">✏️ Modifică numele sau preferințele</button>
+    </section>
+  </main>
+
+
+  <nav class="bottom-nav hidden" id="bottom-nav">
+    <button class="nav-item active" data-tab="today" onclick="goTab('today')">
+      <span class="nav-icon">☀️</span>
+      <span data-i18n="nav_today">Azi</span>
+    </button>
+    <button class="nav-item" data-tab="circle" onclick="goTab('circle')">
+      <span class="nav-icon">🧭</span>
+      <span data-i18n="nav_circle">Cercul</span>
+    </button>
+    <button class="nav-item" data-tab="happy" onclick="goTab('happy')">
+      <span class="nav-icon">💖</span>
+      <span data-i18n="nav_happy">Happy</span>
+    </button>
+    <button class="nav-item" data-tab="journal" onclick="goTab('journal')">
+      <span class="nav-icon">📖</span>
+      <span data-i18n="nav_journal">Jurnal</span>
+    </button>
+    <button class="nav-item" data-tab="profile" onclick="goTab('profile')">
+      <span class="nav-icon">👤</span>
+      <span data-i18n="nav_profile">Profil</span>
+    </button>
+  </nav>
+
+
+  <script>
+    // Lista celor 105 limbi disponibile
+    const LANGUAGES_105 = [
+      ["ro", "Română (Bună)"], ["en", "English (Hello)"], ["lv", "Latviešu (Sveiki)"],
+      ["af", "Afrikaans (Hallo)"], ["sq", "Shqip (Përshëndetje)"], ["am", "አማርኛ (ሰላም)"],
+      ["ar", "العربية (مرحبا)"], ["hy", "Հայերեն (Բարև)"], ["az", "Azərbaycan (Salam)"],
+      ["eu", "Euskara (Kaixo)"], ["be", "Беларуская (Прывітанне)"], ["bn", "বাংলা (হ্যালো)"],
+      ["bs", "Bosanski (Zdravo)"], ["bg", "Български (Здравейте)"], ["ca", "Català (Hola)"],
+      ["ceb", "Cebuano (Kumusta)"], ["ny", "Chichewa (Moni)"], ["zh-CN", "简体中文 (你好)"],
+      ["zh-TW", "繁體中文 (你好)"], ["co", "Corsu (Salute)"], ["hr", "Hrvatski (Bok)"],
+      ["cs", "Čeština (Ahoj)"], ["da", "Dansk (Hej)"], ["nl", "Nederlands (Hallo)"],
+      ["eo", "Esperanto (Saluton)"], ["et", "Eesti (Tere)"], ["tl", "Filipino (Kumusta)"],
+      ["fi", "Suomi (Hei)"], ["fr", "Français (Bonjour)"], ["fy", "Frysk (Goeie)"],
+      ["gl", "Galego (Ola)"], ["ka", "ქართული (გამარჯობა)"], ["de", "Deutsch (Hallo)"],
+      ["el", "Ελληνικά (Γεια σας)"], ["gu", "ગુજરાતી (નમસ્તે)"], ["ht", "Kreyòl Ayisyen (Bonjou)"],
+      ["ha", "Hausa (Sannu)"], ["haw", "ʻŌlelo Hawaiʻi (Aloha)"], ["iw", "עברית (שלום)"],
+      ["hi", "हिन्दी (नमस्ते)"], ["hmn", "Hmoob (Nyob zoo)"], ["hu", "Magyar (Szia)"],
+      ["is", "Íslenska (Halló)"], ["ig", "Igbo (Ndewo)"], ["id", "Bahasa Indonesia (Halo)"],
+      ["ga", "Gaeilge (Dia duit)"], ["it", "Italiano (Ciao)"], ["ja", "日本語 (こんにちは)"],
+      ["jw", "Basa Jawa (Halo)"], ["kn", "ಕನ್ನಡ (ನಮಸ್ಕಾರ)"], ["kk", "Қазақ тілі (Сәлем)"],
+      ["km", "ខ្មែរ (សួស្តី)"], ["rw", "Kinyarwanda (Muraho)"], ["ko", "한국어 (안녕하세요)"],
+      ["ku", "Kurdî (Silav)"], ["ky", "Кыргызча (Салам)"], ["lo", "ລາວ (ສະບາຍດີ)"],
+      ["la", "Latina (Salve)"], ["lt", "Lietuvių (Labas)"], ["lb", "Lëtzebuergesch (Moien)"],
+      ["mk", "Македонски (Здраво)"], ["mg", "Malagasy (Salama)"], ["ms", "Bahasa Melayu (Hai)"],
+      ["ml", "മലയാളം (നമസ്കാരം)"], ["mt", "Malti (Bongu)"], ["mi", "Māori (Kia ora)"],
+      ["mr", "मराठी (नमस्कार)"], ["mn", "Монгол (Сайн байна уу)"], ["my", "မြန်မာ (မင်္ဂလာပါ)"],
+      ["ne", "नेपाली (नमस्ते)"], ["no", "Norsk (Hei)"], ["or", "ଓଡ଼ିଆ (ନମସ୍କାର)"],
+      ["ps", "پښتو (سلام)"], ["fa", "فارسی (سلام)"], ["pl", "Polski (Cześć)"],
+      ["pt", "Português (Olá)"], ["pa", "ਪੰਜਾਬੀ (ਸਤ ਸ੍ਰੀ ਅਕਾਲ)"], ["sm", "Gagana Samoa (Talofa)"],
+      ["gd", "Gàidhlig (Halò)"], ["sr", "Српски (Здраво)"], ["st", "Sesotho (Dumela)"],
+      ["sn", "Shona (Mhoro)"], ["sd", "سنڌي (سلام)"], ["si", "සිංහල (ආයුබෝවන්)"],
+      ["sk", "Slovenčina (Ahoj)"], ["sl", "Slovenščina (Živjo)"], ["so", "Soomaali (Salaam)"],
+      ["es", "Español (Hola)"], ["su", "Basa Sunda (Halo)"], ["sw", "Kiswahili (Habari)"],
+      ["sv", "Svenska (Hej)"], ["tg", "Тоҷикӣ (Салом)"], ["ta", "தமிழ் (வணக்கம்)"],
+      ["tt", "Татарча (Сәлам)"], ["te", "తెలుగు (నమస్కారం)"], ["th", "ไทย (สวัสดี)"],
+      ["tr", "Türkçe (Merhaba)"], ["tk", "Türkmençe (Salam)"], ["uk", "Українська (Привіт)"],
+      ["ur", "اردو (سلام)"], ["ug", "ئۇيغۇرچە (ياخشىمۇسىز)"], ["uz", "Oʻzbekcha (Salom)"],
+      ["vi", "Tiếng Việt (Xin chào)"], ["cy", "Cymraeg (Helo)"], ["xh", "isiXhosa (Molo)"],
+      ["yi", "ייִדיש (שלום)"], ["yo", "Yorùbá (Báwo)"], ["zu", "isiZulu (Sawubona)"]
+    ];
+
+
+    const BASE_EN = {
+      page_title: "On Plus — Your life. Your choices. Your evolution.",
+      hdr_mode: "📱 Local Mode",
+      s1_eyebrow: "STEP 1 OF 2 · YOUR IDENTITY",
+      s1_title: "Your life. Your choices. Your evolution.",
+      s1_sub: "No need to compare yourself to anyone here. Let's set up your vibrant personal space.",
+      s1_lang_label: "Your preferred language (105 languages available)",
+      s1_nick_label: "What should we call you? (nickname)",
+      s1_nick_ph: "E.g. Alex, Traveler, Leo88...",
+      s1_suggest: "🎲 Suggest",
+      s1_nick_hint: "Pick any name, nickname, or alias you like — it doesn't have to be your real name.",
+      s1_friend_label: "What would you like to name your in-app companion?",
+      s1_alt_name: "🎲 Other name",
+      s1_friend_hint: "They will be with you daily, offering either warm encouragement or straight-up honesty.",
+      s1_zodiac_label: "Your zodiac sign",
+      s1_next: "Continue to Step 2 (Preferences & Goals) →",
+      s2_eyebrow: "STEP 2 OF 2 · YOUR ENERGY",
+      s2_title: "What do you want to grow in your life?",
+      s2_sub: "Choose one or more directions. On Plus adapts to your natural rhythm.",
+      s2_goals_label: "Your main goals",
+      s2_style_label: "How do you prefer your companion to talk to you?",
+      tone_direct: "🎯 Straight-up honesty (candid & practical)",
+      tone_warm: "☀️ Warm & encouraging (calm & gentle)",
+      s2_finish: "Enter On Plus ✨",
+      chat_ph: "Write a message...",
+      chat_send: "Send",
+      open_btn: "Open →",
+      happy_sub: "Your quick anchors for good mood and positive energy.",
+      circle_title: "On Plus Circle",
+      circle_sub: "A safe space without toxic comparisons, where every small step matters.",
+      circle_card_t: "🌱 Community at your own pace",
+      circle_card_d: "No likes or competition here. Just genuine inspiration and daily support.",
+      happy_page_t: "Your positive energy sanctuary",
+      happy_page_s: "Tap the button below whenever you need a fresh boost of good energy.",
+      happy_btn: "✨ New boost of energy",
+      j_eyebrow: "PERSONAL JOURNAL",
+      j_title: "Your thoughts today",
+      j_sub: "Everything you write stays privately saved on your device.",
+      j_ph: "What went well today or what do you want to let go of?",
+      j_save: "Save to journal",
+      p_eyebrow: "YOUR PROFILE",
+      p_edit: "✏️ Edit name or preferences",
+      nav_today: "Today",
+      nav_circle: "Circle",
+      nav_happy: "Happy",
+      nav_journal: "Journal",
+      nav_profile: "Profile",
+      mode_warm_t: "☀️ A. Warm & Encouraging",
+      mode_warm_d: "{friend} supports you gently and celebrates every small win.",
+      mode_direct_t: "🎯 B. Straight-up Honesty",
+      mode_direct_d: "{friend} tells you honestly what they notice and gives you one concrete step.",
+      profile_label: "Companion",
+      profile_meta: "Your data is stored locally and privately on your device.",
+      zodiacs: ["Choose your zodiac sign", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
+      goals: ["⚡ More daily energy", "🎯 Clarity & focus", "🌿 Inner calm", "💪 Healthy habits", "🚀 Courage for change"],
+      happyIdeas: [
+        "☀️ You don't have to solve everything today. Taking one good step for yourself is enough.",
+        "🎵 Play your favorite song out loud for 3 minutes and take a deep breath.",
+        "🌿 Step outside for 10 minutes without your phone and look at the sky.",
+        "💧 Drink a tall glass of water and stretch your shoulders — your body will thank you."
+      ],
+      welcomeMsg: "{friend}: I'm right here, {nick}! What's on your mind today or which goal should we focus on together?",
+      replyDirect: "{friend}: Got it, {nick}. Let's pick one concrete action you can take in the next 15 minutes. What will it be?",
+      replyWarm: "{friend}: Thank you for sharing that, {nick}. You're on the right track — take it one step at a time, I'm with you."
+    };
+
+
+    const I18N = {
+      en: BASE_EN,
+      ro: {
+        page_title: "On Plus — Viața ta. Alegerile tale. Evoluția ta.",
+        hdr_mode: "📱 Mod Local",
+        s1_eyebrow: "PASUL 1 DIN 2 · IDENTITATEA TA",
+        s1_title: "Viața ta. Alegerile tale. Evoluția ta.",
+        s1_sub: "Aici nu trebuie să te compari cu nimeni. Hai să configurăm spațiul tău personal plin de energie.",
+        s1_lang_label: "Limba ta preferată (105 limbi disponibile)",
+        s1_nick_label: "Cum vrei să-ți spunem? (pseudonim)",
+        s1_nick_ph: "Ex. Alex, Călătorul, Leo88...",
+        s1_suggest: "🎲 Sugerează",
+        s1_nick_hint: "Poți alege orice nume, poreclă sau alias dorești — nu trebuie să fie numele tău real.",
+        s1_friend_label: "Cum vrei să îl cheme pe prietenul tău din aplicație?",
+        s1_alt_name: "🎲 Alt nume",
+        s1_friend_hint: "El îți va fi alături zilnic, fie cu încurajări, fie cu adevărul verde-n față.",
+        s1_zodiac_label: "Zodia ta",
+        s1_next: "Continuă la Pasul 2 (Preferințe & Obiective) →",
+        s2_eyebrow: "PASUL 2 DIN 2 · ENERGIA TA",
+        s2_title: "Ce vrei să crești în viața ta?",
+        s2_sub: "Alege una sau mai multe direcții. On Plus se adaptează ritmului tău.",
+        s2_goals_label: "Obiectivele tale principale",
+        s2_style_label: "Cum preferi să vorbească prietenul tău cu tine?",
+        tone_direct: "🎯 Adevărul verde-n față (sincer & concret)",
+        tone_warm: "☀️ Cald & încurajator (calm & blând)",
+        s2_finish: "Intră în On Plus ✨",
+        chat_ph: "Scrie un mesaj...",
+        chat_send: "Trimite",
+        open_btn: "Deschide →",
+        happy_sub: "Ancorele tale rapide de stare bună și energie.",
+        circle_title: "Cercul On Plus",
+        circle_sub: "Un spațiu sigur, fără comparații toxice, unde fiecare pas mic contează.",
+        circle_card_t: "🌱 Comunitate în ritmul tău",
+        circle_card_d: "Aici nu există like-uri sau competiție. Doar inspirație reală și susținere zilnică.",
+        happy_page_t: "Refugiul tău de energie pozitivă",
+        happy_page_s: "Apasă pe butonul de mai jos ori de câte ori ai nevoie de un impuls bun.",
+        happy_btn: "✨ O nouă doză de energie",
+        j_eyebrow: "JURNAL PERSONAL",
+        j_title: "Gândurile tale de azi",
+        j_sub: "Tot ce scrii rămâne salvat privat pe dispozitivul tău.",
+        j_ph: "Ce a mers bine azi sau ce vrei să eliberezi?",
+        j_save: "Salvează în jurnal",
+        p_eyebrow: "PROFILUL TĂU",
+        p_edit: "✏️ Modifică numele sau preferințele",
+        nav_today: "Azi",
+        nav_circle: "Cercul",
+        nav_happy: "Happy",
+        nav_journal: "Jurnal",
+        nav_profile: "Profil",
+        mode_warm_t: "☀️ A. Cald & încurajator",
+        mode_warm_d: "{friend} te susține cu blândețe și celebrează fiecare pas mic.",
+        mode_direct_t: "🎯 B. Adevărul verde-n față",
+        mode_direct_d: "{friend} îți spune sincer ce observă și îți dă un pas concret de acțiune.",
+        profile_label: "Prieten",
+        profile_meta: "Datele tale sunt salvate local și privat pe dispozitivul tău.",
+        zodiacs: ["Alege zodia ta", "Berbec", "Taur", "Gemeni", "Rac", "Leu", "Fecioară", "Balanță", "Scorpion", "Săgetător", "Capricorn", "Vărsător", "Pești"],
+        goals: ["⚡ Mai multă energie", "🎯 Claritate & focus", "🌿 Liniște interioară", "💪 Obiceiuri sănătoase", "🚀 Curaj pentru schimbare"],
+        happyIdeas: [
+          "☀️ Astăzi nu trebuie să rezolvi totul. E suficient să faci un singur pas bun pentru tine.",
+          "🎵 Pune melodia ta preferată la volum bun timp de 3 minute și respiră adânc.",
+          "🌿 Ieși 10 minute la aer curat fără telefon și observă cerul.",
+          "💧 Bea un pahar mare cu apă și întinde-ți umerii — corpul tău îți va mulțumi."
+        ],
+        welcomeMsg: "{friend}: Sunt aici, {nick}! Ce ai pe suflet astăzi sau la ce obiectiv vrei să lucrăm împreună?",
+        replyDirect: "{friend}: Am înțeles, {nick}. Hai să alegem un singur lucru concret pe care îl poți face în următoarele 15 minute. Care e acela?",
+        replyWarm: "{friend}: Îți mulțumesc că ai împărtășit asta, {nick}. Ești pe drumul bun — ia-o pas cu pas, sunt alături de tine."
+      },
+      lv: {
+        page_title: "On Plus — Tava dzīve. Tavas izvēles. Tava izaugsme.",
+        hdr_mode: "📱 Lokālais režīms",
+        s1_eyebrow: "1. SOLIS NO 2 · TAVA IDENTITĀTE",
+        s1_title: "Tava dzīve. Tavas izvēles. Tava izaugsme.",
+        s1_sub: "Šeit tev nav jāsalīdzina sevi ar citiem. Iekārtosim tavu personīgo, enerģijas pilno telpu.",
+        s1_lang_label: "Tava vēlamā valoda (pieejamas 105 valodas)",
+        s1_nick_label: "Kā lai tevi saucam? (segvārds)",
+        s1_nick_ph: "Piem., Alex, Ceļotājs, Leo88...",
+        s1_suggest: "🎲 Ieteikt",
+        s1_nick_hint: "Vari izvēlēties jebkuru vārdu vai iesauku — tam nav jābūt tavam īstajam vārdam.",
+        s1_friend_label: "Kā sauks tavu lietotnes sarunu biedru?",
+        s1_alt_name: "🎲 Cits vārds",
+        s1_friend_hint: "Viņš būs tev līdzās katru dienu — gan ar uzmundrinājumu, gan ar tiešu godīgumu.",
+        s1_zodiac_label: "Tava zodiaka zīme",
+        s1_next: "Turpināt uz 2. soli (Mērķi un stils) →",
+        s2_eyebrow: "2. SOLIS NO 2 · TAVA ENERĢIJA",
+        s2_title: "Ko tu vēlies attīstīt savā dzīvē?",
+        s2_sub: "Izvēlies vienu vai vairākus virzienus. On Plus pielāgojas tavam ritmam.",
+        s2_goals_label: "Tavi galvenie mērķi",
+        s2_style_label: "Kā tu vēlies, lai sarunu biedrs ar tevi runā?",
+        tone_direct: "🎯 Tiešs godīgums (konkrēti un skaidri)",
+        tone_warm: "☀️ Silti un uzmundrinoši (mierīgi un maigi)",
+        s2_finish: "Ienākt On Plus ✨",
+        chat_ph: "Uzraksti ziņu...",
+        chat_send: "Sūtīt",
+        open_btn: "Atvērt →",
+        happy_sub: "Tavi ātrie pieturas punkti labam noskaņojumam un enerģijai.",
+        circle_title: "On Plus Loks",
+        circle_sub: "Droša telpa bez toksiskas salīdzināšanas, kur katrs mazs solis ir svarīgs.",
+        circle_card_t: "🌱 Kopiena tavā ritmā",
+        circle_card_d: "Šeit nav patīk pogu vai sacensības. Tikai īsta iedvesma un ikdienas atbalsts.",
+        happy_page_t: "Tava pozitīvās enerģijas vieta",
+        happy_page_s: "Nospied pogu zemāk ikreiz, kad nepieciešams jauns enerģijas lādiņš.",
+        happy_btn: "✨ Jauna enerģijas deva",
+        j_eyebrow: "PERSONĪGĀ DIENASGRĀMATA",
+        j_title: "Tavas šodienas domas",
+        j_sub: "Viss, ko uzraksti, paliek privāti saglabāts tavā ierīcē.",
+        j_ph: "Kas šodien izdevās labi vai ko vēlies palaist vaļā?",
+        j_save: "Saglabāt dienasgrāmatā",
+        p_eyebrow: "TAVS PROFILS",
+        p_edit: "✏️ Mainīt vārdu vai iestatījumus",
+        nav_today: "Šodien",
+        nav_circle: "Loks",
+        nav_happy: "Prieks",
+        nav_journal: "Dienasgrāmata",
+        nav_profile: "Profils",
+        mode_warm_t: "☀️ A. Silti un uzmundrinoši",
+        mode_warm_d: "{friend} tevi maigi atbalsta un novērtē katru mazo soli uz priekšu.",
+        mode_direct_t: "🎯 B. Tiešs godīgums",
+        mode_direct_d: "{friend} godīgi pasaka, ko pamana, un iedod vienu konkrētu rīcības soli.",
+        profile_label: "Sarunu biedrs",
+        profile_meta: "Tavi dati tiek glabāti lokāli un privāti tavā ierīcē.",
+        zodiacs: ["Izvēlies zodiaka zīmi", "Auns", "Vērsis", "Dvīņi", "Vēzis", "Lauva", "Jaunava", "Svari", "Skorpions", "Strēlnieks", "Mežāzis", "Ūdensvīrs", "Zivis"],
+        goals: ["⚡ Vairāk enerģijas", "🎯 Skaidrība un fokuss", "🌿 Iekšējais miers", "💪 Veselīgi ieradumi", "🚀 Drosme pārmaiņām"],
+        happyIdeas: [
+          "☀️ Šodien tev nav jāatrisina viss. Pietiek spert vienu labu soli sevis labā.",
+          "🎵 Uzliec savu mīļāko dziesmu uz 3 minūtēm un dziļi ieelpo.",
+          "🌿 Izej uz 10 minūtēm svaigā gaisā bez telefona un paskaties debesīs.",
+          "💧 Izdzer lielu glāzi ūdens un izstaipi plecus — tavs ķermenis tev pateiksies."
+        ],
+        welcomeMsg: "{friend}: Esmu tepat, {nick}! Kas šodien ir uz sirds vai pie kāda mērķa strādāsim kopā?",
+        replyDirect: "{friend}: Sapratu, {nick}. Izvēlēsimies vienu konkrētu darbību, ko vari izdarīt tuvāko 15 minūšu laikā. Kas tā būs?",
+        replyWarm: "{friend}: Paldies, ka padalījies, {nick}. Tu ej pareizajā virzienā — soli pa solim, esmu ar tevi."
+      }
+    };
+
+
+    // Încarcă traducerile salvate în cache-ul local pentru celelalte limbi
+    const cachedLangs = JSON.parse(localStorage.getItem("onplus_lang_cache") || "{}");
+    Object.assign(I18N, cachedLangs);
+
+
+    let state = JSON.parse(localStorage.getItem("onplus_state") || "null") || {
+      lang: "ro",
+      nick: "",
+      friend: "Matei",
+      zodiac: "",
+      goals: [],
+      tone: "direct",
+      onboarded: false,
+      messages: [],
+      journal: []
+    };
+
+
+    function saveState() {
+      localStorage.setItem("onplus_state", JSON.stringify(state));
+    }
+
+
+    function populateLanguageSelectors() {
+      const hdrSel = document.getElementById("lang-switcher");
+      const s1Sel = document.getElementById("s1-lang");
+      hdrSel.innerHTML = LANGUAGES_105.map(([code, label]) => `<option value="${code}">${label.split(" (")[0]}</option>`).join("");
+      s1Sel.innerHTML = LANGUAGES_105.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
+    }
+
+
+    async function translateDynamicPack(targetLang) {
+      if (I18N[targetLang]) return I18N[targetLang];
+
+
+      document.getElementById("hdr-mode").textContent = "⏳ ...";
+      const sep = " ||| ";
+      const flatTexts = [];
+      const keys = Object.keys(BASE_EN);
+
+
+      keys.forEach(k => {
+        if (Array.isArray(BASE_EN[k])) {
+          BASE_EN[k].forEach(item => flatTexts.push(item));
+        } else {
+          flatTexts.push(BASE_EN[k]);
+        }
+      });
+
+
+      try {
+        // Traducere automată în loturi pentru oricare din cele 105 limbi
+        const translatedAll = [];
+        const chunkSize = 18;
+        for (let i = 0; i < flatTexts.length; i += chunkSize) {
+          const chunk = flatTexts.slice(i, i + chunkSize).join(sep);
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(chunk)}`;
+          const res = await fetch(url);
+          const data = await res.json();
+          const joined = data[0].map(part => part[0]).join("");
+          joined.split(/\s*\|\|\|\s*/).forEach(s => translatedAll.push(s.trim()));
+        }
+
+
+        const pack = {};
+        let idx = 0;
+        keys.forEach(k => {
+          if (Array.isArray(BASE_EN[k])) {
+            pack[k] = [];
+            for (let j = 0; j < BASE_EN[k].length; j++) {
+              pack[k].push(translatedAll[idx++] || BASE_EN[k][j]);
+            }
+          } else {
+            pack[k] = translatedAll[idx++] || BASE_EN[k];
+          }
+        });
+
+
+        I18N[targetLang] = pack;
+        cachedLangs[targetLang] = pack;
+        localStorage.setItem("onplus_lang_cache", JSON.stringify(cachedLangs));
+        return pack;
+      } catch (e) {
+        return BASE_EN;
+      }
+    }
+
+
+    async function setLanguage(lang) {
+      state.lang = lang;
+      saveState();
+      document.getElementById("lang-switcher").value = lang;
+      document.getElementById("s1-lang").value = lang;
+
+
+      if (!I18N[lang]) {
+        await translateDynamicPack(lang);
+      }
+      applyTranslations();
+    }
+
+
+    function fmt(str, vars) {
+      if (!str) return "";
+      return str.replace(/\{friend\}/g, vars.friend || "Matei").replace(/\{nick\}/g, vars.nick || "Friend");
+    }
+
+
+    function applyTranslations() {
+      const t = I18N[state.lang] || BASE_EN;
+      document.documentElement.lang = state.lang;
+      document.title = t.page_title;
+      document.getElementById("hdr-mode").textContent = t.hdr_mode;
+
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (t[key]) el.placeholder = t[key];
+      });
+
+
+      const zSel = document.getElementById("input-zodiac");
+      const prevZ = zSel.selectedIndex;
+      zSel.innerHTML = (t.zodiacs || BASE_EN.zodiacs).map((z, i) => `<option value="${i}">${z}</option>`).join("");
+      if (prevZ > 0) zSel.selectedIndex = prevZ;
+
+
+      const gWrap = document.getElementById("goals-chips");
+      gWrap.innerHTML = (t.goals || BASE_EN.goals).map((g, i) => {
+        const active = state.goals.includes(i) ? "selected" : "";
+        return `<div class="chip ${active}" onclick="toggleGoal(${i})">${g}</div>`;
+      }).join("");
+
+
+      updateDashboardText();
+    }
+
+
+    function suggestNick() {
+      const pool = ["SkyWalker", "SunnySoul", "Traveler26", "Nova", "Orion", "Alex"];
+      document.getElementById("input-nick").value = pool[Math.floor(Math.random() * pool.length)];
+    }
+
+
+    function suggestFriend() {
+      const pool = ["Matei", "Leo", "Maya", "Noah", "Aria", "Elena"];
+      document.getElementById("input-friend").value = pool[Math.floor(Math.random() * pool.length)];
+    }
+
+
+    function toggleGoal(idx) {
+      if (state.goals.includes(idx)) {
+        state.goals = state.goals.filter(i => i !== idx);
+      } else {
+        state.goals.push(idx);
+      }
+      saveState();
+      applyTranslations();
+    }
+
+
+    function goStep2() {
+      const nick = document.getElementById("input-nick").value.trim();
+      const friend = document.getElementById("input-friend").value.trim() || "Matei";
+      state.nick = nick || "Traveler";
+      state.friend = friend;
+      state.zodiac = document.getElementById("input-zodiac").value;
+      saveState();
+
+
+      document.getElementById("view-step1").classList.add("hidden");
+      document.getElementById("view-step2").classList.remove("hidden");
+    }
+
+
+    function finishOnboarding() {
+      state.tone = document.getElementById("input-tone").value;
+      state.onboarded = true;
+      const t = I18N[state.lang] || BASE_EN;
+      state.messages = [{ sender: "companion", text: fmt(t.welcomeMsg, { friend: state.friend, nick: state.nick }) }];
+      saveState();
+      renderApp();
+    }
+
+
+    function updateDashboardText() {
+      const t = I18N[state.lang] || BASE_EN;
+      const friend = state.friend || "Matei";
+      const nick = state.nick || "On Plus";
+      document.getElementById("hdr-avatar").textContent = nick.charAt(0).toUpperCase();
+
+
+      if (state.tone === "warm") {
+        document.getElementById("today-mode-title").textContent = t.mode_warm_t;
+        document.getElementById("today-mode-desc").textContent = fmt(t.mode_warm_d, { friend });
+      } else {
+        document.getElementById("today-mode-title").textContent = t.mode_direct_t;
+        document.getElementById("today-mode-desc").textContent = fmt(t.mode_direct_d, { friend });
+      }
+
+
+      const ideas = t.happyIdeas || BASE_EN.happyIdeas;
+      document.getElementById("happy-tip").textContent = ideas[0];
+      document.getElementById("happy-quote").textContent = ideas[0];
+      document.getElementById("profile-name").textContent = `${nick} (${t.profile_label}: ${friend})`;
+      document.getElementById("profile-meta").textContent = t.profile_meta;
+
+
+      renderChat();
+      renderJournal();
+    }
+
+
+    function renderChat() {
+      const box = document.getElementById("chat-box");
+      if (!box) return;
+      box.innerHTML = state.messages.map(m => `<div class="msg ${m.sender}">${m.text}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+
+    function sendMessage() {
+      const inp = document.getElementById("chat-input");
+      const text = inp.value.trim();
+      if (!text) return;
+      state.messages.push({ sender: "user", text });
+      inp.value = "";
+
+
+      const t = I18N[state.lang] || BASE_EN;
+      const template = state.tone === "warm" ? t.replyWarm : t.replyDirect;
+      const reply = fmt(template, { friend: state.friend, nick: state.nick });
+
+
+      state.messages.push({ sender: "companion", text: reply });
+      saveState();
+      renderChat();
+    }
+
+
+    function newHappyIdea() {
+      const list = (I18N[state.lang] || BASE_EN).happyIdeas;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      document.getElementById("happy-quote").textContent = pick;
+    }
+
+
+    function saveJournal() {
+      const inp = document.getElementById("journal-input");
+      const text = inp.value.trim();
+      if (!text) return;
+      const now = new Date().toLocaleDateString(state.lang || "ro-RO", {
+        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+      state.journal.unshift({ date: now, text });
+      inp.value = "";
+      saveState();
+      renderJournal();
+    }
+
+
+    function renderJournal() {
+      const wrap = document.getElementById("journal-list");
+      if (!wrap) return;
+      wrap.innerHTML = state.journal.map(item => `
+        <div class="journal-entry">
+          <div class="journal-date">${item.date}</div>
+          <div>${item.text}</div>
+        </div>
+      `).join("");
+    }
+
+
+    function goTab(tab) {
+      if (!state.onboarded) return;
+      ["today", "circle", "happy", "journal", "profile"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+      });
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+      });
+    }
+
+
+    function resetSetup() {
+      state.onboarded = false;
+      saveState();
+      renderApp();
+    }
+
+
+    async function renderApp() {
+      populateLanguageSelectors();
+      document.getElementById("lang-switcher").value = state.lang;
+      document.getElementById("s1-lang").value = state.lang;
+
+
+      if (!I18N[state.lang]) {
+        await translateDynamicPack(state.lang);
+      }
+      applyTranslations();
+
+
+      if (!state.onboarded) {
+        document.getElementById("view-step1").classList.remove("hidden");
+        document.getElementById("view-step2").classList.add("hidden");
+        document.getElementById("bottom-nav").classList.add("hidden");
+        ["today", "circle", "happy", "journal", "profile"].forEach(id => {
+          document.getElementById("tab-" + id).classList.add("hidden");
+        });
+      } else {
+        document.getElementById("view-step1").classList.add("hidden");
+        document.getElementById("view-step2").classList.add("hidden");
+        document.getElementById("bottom-nav").classList.remove("hidden");
+        goTab("today");
+      }
+    }
+
+
+    renderApp();
+  </script>
+</body>
+</html>
+
