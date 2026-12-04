@@ -1117,23 +1117,96 @@
     }
 
 
-    function sendMessage() {
+        const AI_SERVER_URL = "https://onplus-ai.onplusbud.workers.dev";
+    let isSending = false;
+
+
+    async function sendMessage() {
+      if (isSending) return;
       const inp = document.getElementById("chat-input");
       const text = inp.value.trim();
       if (!text) return;
+
+
       state.messages.push({ sender: "user", text });
       inp.value = "";
+      isSending = true;
 
 
-      const t = I18N[state.lang] || BASE_EN;
-      const template = state.tone === "warm" ? t.replyWarm : t.replyDirect;
-      const reply = fmt(template, { friend: state.friend, nick: state.nick });
-
-
-      state.messages.push({ sender: "companion", text: reply });
-      saveState();
+      // Afișează un mesaj temporar cât timp gândește AI-ul
+      state.messages.push({ sender: "companion", text: `${state.friend || "Matei"} scrie...` });
       renderChat();
+
+
+      const langInfo = LANGUAGES_105.find(([code]) => code === state.lang);
+      const langName = langInfo ? langInfo[1] : state.lang;
+      const t = I18N[state.lang] || BASE_EN;
+      const selectedGoals = (state.goals || []).map(i => (t.goals || BASE_EN.goals)[i]).filter(Boolean).join(", ");
+      const toneRule = state.tone === "warm"
+        ? "Fii cald, calm, blând și încurajator."
+        : "Fii sincer, direct (adevărul verde-n față), dar respectuos și oferă un pas concret de acțiune.";
+
+
+      const systemPrompt =
+        `Ești ${state.friend || "Matei"}, prietenul și ghidul din aplicația On Plus. ` +
+        `Vorbești cu ${state.nick || "utilizatorul"}. ` +
+        `Răspunde OBLIGATORIU în limba: ${langName}. ` +
+        `Stilul tău: ${toneRule} ` +
+        (selectedGoals ? `Obiectivele utilizatorului: ${selectedGoals}. ` : "") +
+        `Răspunde concis (2-4 propoziții), natural și uman, fără să spui că ești un model AI.`;
+
+
+      // Trimite ultimele 12 mesaje reale pentru context (începând cu un mesaj de la user)
+      const history = state.messages
+        .slice(0, -1)
+        .slice(-12)
+        .map(m => ({
+          role: m.sender === "user" ? "user" : "model",
+          parts: [{ text: m.text }]
+        }));
+      while (history.length > 0 && history[0].role !== "user") {
+        history.shift();
+      }
+
+
+      try {
+        const res = await fetch(AI_SERVER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: history
+          })
+        });
+
+
+        const data = await res.json();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+
+        if (!res.ok || !aiText) {
+          throw new Error(data?.error?.message || "Răspuns indisponibil");
+        }
+
+
+        state.messages[state.messages.length - 1] = {
+          sender: "companion",
+          text: `${state.friend || "Matei"}: ${aiText.trim()}`
+        };
+      } catch (err) {
+        const template = state.tone === "warm" ? t.replyWarm : t.replyDirect;
+        state.messages[state.messages.length - 1] = {
+          sender: "companion",
+          text: fmt(template, { friend: state.friend, nick: state.nick })
+        };
+      } finally {
+        isSending = false;
+        saveState();
+        renderChat();
+      }
     }
+
+
 
 
     function newHappyIdea() {
